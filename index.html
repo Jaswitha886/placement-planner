@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Placement planner 2027</title>
+<meta name="description" content="A 30-week planner for Java, DSA, SQL, ML and aptitude with progress tracking.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f5f2;--card:#fff;--ink:#1d1b1e;--mute:#6e6873;--line:#e4dfe6;--ac:#a3164a;--ok:#1f7a4d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151316;--card:#201d22;--ink:#f1edf2;--mute:#a79fac;--line:#37323a;--ac:#f06a98;--ok:#5fd09a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#151316;--card:#201d22;--ink:#f1edf2;--mute:#a79fac;--line:#37323a;--ac:#f06a98;--ok:#5fd09a;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:20px 16px}h1{margin:0;font-size:24px}h2{font-size:18px;margin:4px 0}
+.m{color:var(--mute);font-size:13px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+nav{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.row label{flex:1;display:flex;gap:10px}.done span{text-decoration:line-through;color:var(--mute)}
+a{color:var(--ac);font-size:13px}input{accent-color:var(--ok);width:18px;height:18px;flex:none}.row button{padding:2px 8px;font-size:12px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:auto;padding:14px 16px;font-size:18px}.top span{color:var(--ac)}
+.hero{text-align:center;padding:36px 16px;border-block:1px solid var(--line);background:var(--card)}.hero h1{font-size:clamp(28px,7vw,42px);line-height:1.15}.hero p{color:var(--mute)}
+.stats{display:flex;justify-content:center;gap:32px;color:var(--mute)}.stats b{display:block;font-size:28px;color:var(--ac)}footer{text-align:center;padding:24px 16px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}.cal button{padding:4px 0;min-width:0}.cal small{display:block;font-size:10px;opacity:.7}.cal .ok{border:2px solid var(--ok)}.cal .today{font-weight:700;text-decoration:underline}.cal button:disabled{opacity:.3}
+</style></head><body><header class="top"><b>Placement<span>Planner</span></b><button id="theme">Light / Dark</button></header>
+<section class="hero"><h1>30 weeks to job ready</h1><p>Java, data structures, projects, SQL, ML, AI and aptitude in one plan.</p>
+<div class="stats"><div><b>30</b>weeks</div><div><b>165</b>problems</div><div><b>3</b>projects</div></div></section>
+<main>
+<div class="card" id="total"></div>
+<nav id="nav"></nav><div id="view"></div>
+</main><footer class="m">Built with HTML, CSS and JavaScript · <span id="sync"></span></footer><script>
+const W=[
+["Java basics, setup, operators, input","","Git: init, commit, push","Percentages","H:Welcome to Java!|H:Java Stdin and Stdout I|H:Java Stdin and Stdout II|H:Java Output Formatting|H:Java Datatypes|2235 Add Two Integers|2469 Convert the Temperature|2413 Smallest Even Multiple"],
+["Conditions, loops, patterns","","Git: branches, pull requests","Ratio and proportion","H:Java If-Else|H:Java Loops I|H:Java Loops II|412 Fizz Buzz|9 Palindrome Number|7 Reverse Integer|509 Fibonacci Number|258 Add Digits|1281 Subtract Product and Sum|1342 Steps to Reduce to Zero"],
+["Methods, arrays, strings","P1: Java console expense tracker","Git on P1","Averages","1480 Running Sum|1929 Concatenation of Array|414 Third Maximum Number|217 Contains Duplicate|344 Reverse String|125 Valid Palindrome|387 First Unique Character|H:Java Strings Introduction|H:Java Anagrams"],
+["OOP: classes, inheritance, polymorphism, interfaces","P1: redesign with classes","Exception and file handling","Profit and loss","H:Java Inheritance I|H:Java Inheritance II|H:Java Abstract Class|H:Java Interface|H:Java Method Overriding|1603 Design Parking System"],
+["Problem solving, dry runs, Big-O, arrays","P1: save data to file","","Number series","1 Two Sum|26 Remove Duplicates|27 Remove Element|66 Plus One|88 Merge Sorted Array|189 Rotate Array|268 Missing Number|283 Move Zeroes"],
+["Searching, sorting, recursion","P1: add search and sort","","Coding-decoding","704 Binary Search|35 Search Insert Position|34 First and Last Position|278 First Bad Version|912 Sort an Array|231 Power of Two|50 Pow(x, n)"],
+["ArrayList, stack, queue, readiness test","P1: README, publish","SQL: SELECT, WHERE","Blood relations","H:Java Arraylist|H:Java Stack|20 Valid Parentheses|232 Queue using Stacks|225 Stack using Queues|682 Baseball Game|1047 Remove Adjacent Duplicates"],
+["Buffer: redo weak topics","","SQL: GROUP BY","Mixed test",""],
+["Arrays, prefix sum, intervals, Kadane","","SQL: joins","Time and work","53 Maximum Subarray|238 Product Except Self|169 Majority Element|724 Find Pivot Index|121 Best Time to Buy and Sell Stock|303 Range Sum Query|57 Insert Interval|525 Contiguous Array|228 Summary Ranges"],
+["Two pointers, sliding window","","SQL: subqueries","Time, speed, distance","167 Two Sum II|15 3Sum|11 Container With Most Water|3 Longest Substring Without Repeats|209 Minimum Size Subarray Sum|424 Character Replacement|643 Maximum Average Subarray|977 Squares of Sorted Array"],
+["Strings, hashing, collections","","SQL: window functions","Reading comprehension","242 Valid Anagram|49 Group Anagrams|128 Longest Consecutive Sequence|560 Subarray Sum Equals K|347 Top K Frequent|205 Isomorphic Strings|438 Find All Anagrams|14 Longest Common Prefix"],
+["Binary search, sorting, matrices","P2: plan a library system","DBMS: keys, normalisation","Permutations","33 Search Rotated Array|162 Find Peak Element|56 Merge Intervals|54 Spiral Matrix|48 Rotate Image|875 Koko Eating Bananas|1011 Ship Packages|74 Search 2D Matrix"],
+["Buffer: revise weeks 9–12","P2: database schema","DBMS: transactions, indexes","Mixed test",""],
+["Linked lists","P2: Java + JDBC","SQL practice","Probability","206 Reverse Linked List|876 Middle of Linked List|141 Linked List Cycle|21 Merge Sorted Lists|160 Intersection of Lists|19 Remove Nth From End|234 Palindrome Linked List|142 Linked List Cycle II"],
+["Stacks, queues, monotonic stack","P2: core features","Python refresh, NumPy","Seating arrangement","155 Min Stack|496 Next Greater Element I|739 Daily Temperatures|239 Sliding Window Maximum|150 Reverse Polish Notation|84 Largest Rectangle"],
+["Recursion, backtracking","P2: REST API with Spring Boot","Pandas, data cleaning","Syllogisms","78 Subsets|46 Permutations|39 Combination Sum|79 Word Search|51 N-Queens|90 Subsets II|40 Combination Sum II|17 Letter Combinations"],
+["Trees and BST","P2: testing","Statistics for ML","Data interpretation","104 Maximum Depth|102 Level Order Traversal|98 Validate BST|236 Lowest Common Ancestor|226 Invert Tree|543 Diameter of Tree|100 Same Tree|230 Kth Smallest in BST"],
+["Heaps, top K, tries","P2: deploy, README","ML: regression","Sentence correction","215 Kth Largest Element|703 Kth Largest in Stream|1046 Last Stone Weight|973 K Closest Points|208 Implement Trie|211 Add and Search Words|23 Merge k Sorted Lists"],
+["Buffer: revise weeks 14–18","P2: finish","ML: classification","Mixed test",""],
+["Graphs: BFS, DFS, cycles","","ML: evaluation metrics","Clocks and calendars","200 Number of Islands|733 Flood Fill|1971 Path Exists in Graph|695 Max Area of Island|994 Rotting Oranges|207 Course Schedule|133 Clone Graph"],
+["Graphs: topo sort, union find, Dijkstra","","ML: trees, random forest","Puzzles","210 Course Schedule II|547 Number of Provinces|684 Redundant Connection|743 Network Delay Time|787 Cheapest Flights|1584 Connect All Points"],
+["Greedy and bits","P3: pick an AI problem and data","ML: clustering","Quant revision","55 Jump Game|435 Non-overlapping Intervals|45 Jump Game II|134 Gas Station|136 Single Number|191 Number of 1 Bits|338 Counting Bits"],
+["DP: 1D and grid","P3: baseline model","Neural network basics","Logical revision","70 Climbing Stairs|198 House Robber|322 Coin Change|62 Unique Paths|746 Min Cost Stairs|213 House Robber II|64 Minimum Path Sum"],
+["DP: knapsack, strings","P3: improve model","LLMs, prompting, embeddings","Verbal revision","1143 Longest Common Subsequence|416 Partition Equal Subset|494 Target Sum|518 Coin Change II|300 Longest Increasing Subsequence|72 Edit Distance|139 Word Break"],
+["Buffer: weak topics","P3: add RAG or an API","AI: retrieval (RAG)","Full mock",""],
+["Mixed DSA revision","P3: deploy","OS basics","Full mock","146 LRU Cache|42 Trapping Rain Water|76 Minimum Window Substring"],
+["Mixed DSA revision","P3: README, demo","Computer networks basics","Full mock","124 Tree Maximum Path Sum|127 Word Ladder|297 Serialize Binary Tree"],
+["Mock coding tests","Resume and portfolio update","OOP and DBMS interview revision","Full mock",""],
+["Mock interviews","Practise explaining P2 and P3","OS and CN revision","Full mock",""],
+["Final revision","Apply to roles","Revise notes","Full mock",""]];
+const $=id=>document.getElementById(id),start=new Date(2026,11,31);
+const now=Math.min(29,Math.max(0,Math.floor((Date.now()-start)/6048e5)));
+let sel=Math.min(209,Math.max(0,Math.floor((Date.now()-start)/864e5))),mon=new Date(2026,11,31+sel),wk=now,tab="week",S={};
+mon=(mon.getFullYear()-2026)*12+mon.getMonth()-11;
+try{S=JSON.parse(localStorage.getItem("pp"))||{}}catch(e){}
+const probs=i=>W[i][4]?W[i][4].split("|"):[];
+const tasks=i=>[["Java/DSA",0],["Project",1],["Skill",2],["Aptitude",3]].filter(t=>W[i][t[1]]).map(t=>["t"+i+"-"+t[1],t[0]+": "+W[i][t[1]]]);
+const date=i=>[0,6].map(d=>new Date(2026,11,31+i*7+d).toLocaleDateString("en-GB",{day:"numeric",month:"short"})).join(" – ");
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function bar(box,label,done,all){box.append(el("div","m",label+": "+done+" / "+all));const b=el("div","bar"),i=el("i");i.style.width=(all?done/all*100:0)+"%";b.append(i);box.append(b)}
+function save(k,v){if(v)S[k]=v;else delete S[k];try{localStorage.setItem("pp",JSON.stringify(S))}catch(e){}render()}
+function row(key,text,url){const r=el("div","row"+(S[key]==1?" done":"")),l=el("label"),c=el("input");c.type="checkbox";c.checked=S[key]==1;c.onchange=()=>save(key,c.checked?1:0);l.append(c,el("span","",text));r.append(l);
+if(url){const a=el("a","","Open");a.href=url;a.target="_blank";a.rel="noopener";const b=el("button","","Stuck");b.setAttribute("aria-pressed",S[key]==2);b.onclick=()=>save(key,S[key]==2?0:2);r.append(a,b)}return r}
+function prow(p){const hr=p.startsWith("H:"),n=hr?p.slice(2):p.split(" ")[0];return row("p"+n,hr?"HackerRank: "+n:p,hr?"https://www.google.com/search?q="+encodeURIComponent("HackerRank "+n):"https://leetcode.com/problemset/?search="+n)}
+const key=p=>"p"+(p.startsWith("H:")?p.slice(2):p.split(" ")[0]);
+function render(){
+const all=W.flatMap((w,i)=>probs(i)),t=$("total");t.replaceChildren();const D={"Java and DSA":all.map(key),"Projects":[],"Git":[],"SQL and DBMS":[],"ML and AI":[],"Core subjects":[],"Aptitude":[]};
+W.forEach((w,i)=>tasks(i).forEach(([k])=>{const j=+k.split("-")[1],x=w[j];D[j==0?"Java and DSA":j==1?"Projects":j==3?"Aptitude":/^Git/.test(x)?"Git":/SQL|DBMS/.test(x)&&!/OOP/.test(x)?"SQL and DBMS":/ML|AI|LLM|Neural|Pandas|Python|Statistics/.test(x)?"ML and AI":/Exception/.test(x)?"Java and DSA":"Core subjects"].push(k)}));
+const n=k=>k.filter(x=>S[x]==1).length,every=Object.values(D).flat();
+bar(t,"Overall progress ("+Math.round(n(every)/every.length*100)+"%)",n(every),every.length);
+bar(t,"Problems solved",n(all.map(key)),all.length);
+t.append(el("h2","","By domain"));Object.entries(D).forEach(([name,k])=>bar(t,name,n(k),k.length));
+$("nav").replaceChildren(...[["week","Week"],["cal","Calendar"],["plan","All 30 weeks"],["stuck","Stuck"],["day","Daily routine"]].map(([id,n])=>{const b=el("button","",n);b.setAttribute("aria-pressed",tab==id);b.onclick=()=>{tab=id;render()};return b}));
+const v=$("view");v.replaceChildren();const card=()=>{const c=el("div","card");v.append(c);return c};
+if(tab=="week"){const c=card(),n=el("nav");[["← Previous",-1],["Next →",1]].forEach(([s,d])=>{const b=el("button","",s);b.disabled=wk+d<0||wk+d>29;b.onclick=()=>{wk+=d;render()};n.append(b)});
+c.append(el("h2","","Week "+(wk+1)+(wk==now?" (current)":"")),el("div","m",date(wk)),n);tasks(wk).forEach(([k,x])=>c.append(row(k,x)));
+const p=card();p.append(el("h2","","Problems"));probs(wk).forEach(x=>p.append(prow(x)));if(!probs(wk).length)p.append(el("div","m","No new problems. Redo the Stuck ones."))}
+if(tab=="cal"){const c=card(),first=new Date(2026,11+mon,1),h=el("nav"),g=el("div","cal");
+[["←",-1],["→",1]].forEach(([s,d])=>{const b=el("button","",s);b.setAttribute("aria-label",d<0?"Previous month":"Next month");b.disabled=mon+d<0||mon+d>7;b.onclick=()=>{mon+=d;render()};h.append(b)});
+c.append(el("h2","",first.toLocaleDateString("en-GB",{month:"long",year:"numeric"})),h,g);
+"Mon Tue Wed Thu Fri Sat Sun".split(" ").forEach(x=>g.append(el("div","m",x)));
+for(let i=0;i<(first.getDay()+6)%7;i++)g.append(el("div"));
+const last=new Date(2026,12+mon,0).getDate();
+for(let d=1;d<=last;d++){const x=new Date(2026,11+mon,d),i=Math.round((x-start)/864e5),inPlan=i>=0&&i<210,id="d"+i,b=el("button",(S[id]==1?"ok ":"")+(x.toDateString()==new Date().toDateString()?"today":""),d);
+b.disabled=!inPlan;b.setAttribute("aria-pressed",i==sel);if(inPlan)b.append(el("small","","W"+(Math.floor(i/7)+1)));b.onclick=()=>{sel=i;render()};g.append(b)}
+const x=new Date(2026,11,31+sel),w=Math.floor(sel/7),we=x.getDay()%6==0,p=card();
+p.append(el("h2","",x.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})),el("div","m","Week "+(w+1)+": "+W[w][0]),el("div","",we?"Java and DSA 90 min · Project 120 min · Review 30 min":"Java and DSA 90 min · Skills 40 min · Aptitude 20 min"),row("d"+sel,"I studied this day"));
+const o=el("button","","Open week "+(w+1));o.onclick=()=>{wk=w;tab="week";render()};p.append(o,el("div","m","Days studied: "+Object.keys(S).filter(k=>k[0]=="d"&&S[k]==1).length))}
+if(tab=="plan")W.forEach((w,i)=>{const c=card(),b=el("button","","Week "+(i+1));b.onclick=()=>{wk=i;tab="week";render();scrollTo(0,0)};c.append(b,el("div","m",date(i)),el("div","",w[0]));const k=[...tasks(i).map(x=>x[0]),...probs(i).map(key)];bar(c,"Done",k.filter(x=>S[x]==1).length,k.length)});
+if(tab=="stuck"){const c=card(),s=all.filter(p=>S[key(p)]==2);s.forEach(p=>c.append(prow(p)));if(!s.length)c.append(el("div","m","Nothing marked Stuck."))}
+if(tab=="day"){[["Monday to Friday, 2.5 hours","Java and DSA: 90 min","Git, SQL, ML, AI: 40 min","Aptitude: 20 min"],["Saturday and Sunday, 4 hours each","Java and DSA: 90 min","Project: 120 min","Review mistakes: 30 min"]].forEach(([h,...r])=>{const c=card();c.append(el("h2","",h));r.forEach(x=>c.append(el("div","row",x)))})}
+}
+render();
+$("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme=="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark"};
+$("sync").textContent="Progress is saved in this browser";
+</script></body></html>
